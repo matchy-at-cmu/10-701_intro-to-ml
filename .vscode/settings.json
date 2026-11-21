@@ -24,7 +24,6 @@
       ]
     }
   ],
-  "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
   "black-formatter.importStrategy": "useBundled",
   "github.copilot.enable": {
     "*": false
