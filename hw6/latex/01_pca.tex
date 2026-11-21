@@ -1,0 +1,82 @@
+\section{PCA [15 pts]}
+
+\begin{enumerate}[noitemsep]
+    \item \textbf{[3 pts]} Principal component analysis is a dimensionality reduction method that projects a dataset into its highest variance components. You are given the following 2D datasets; draw the first and second principal components on each plot. Be sure to label which vector is the first principal component and which is the second. \\
+    
+    \begin{figure}[H]
+
+    \begin{subfigure}{0.5\textwidth}
+    \centering
+    \includegraphics [scale=0.5]{figures/pca1.png}
+    \caption{}
+    \end{subfigure}
+    \begin{subfigure}{0.5\textwidth}
+    \centering
+    \includegraphics [scale=0.55]{figures/pca2.png}
+    \end{subfigure}
+    \end{figure}
+
+\clearpage
+
+For the following questions, consider the following 6 data points in $\mathbb{R}^5$, represented as rows in a 6 x 5 matrix $X$ below: 
+
+$$X = \begin{bmatrix} 
+-2 & -2 & -2 & 0 & 0 \\ 
+-2 & -2 & -2 & 0 & 0 \\
+4 & 4 & 4 & 0 & 0 \\
+0 & 0 & 0 & -2 & -2 \\
+0 & 0 & 0 & 2 & 2 \\
+0 & 0 & 0 & 0 & 0 
+\end{bmatrix}$$
+    
+    \item \textbf{[1 pts]} Is $X$ centered?
+    
+    $\circle$ Yes \qquad $\circle$ No \\
+    
+    
+    \item \textbf{[3 pts]} Write $X$ in its SVD form (a product of three matrices) where the dimensions of the three matrices are as small as possible such that $X$ may be recovered. \\
+    \\ 
+    Note: SVD decompositions are not unique. To help with grading (and with the rest of PCA below), write the left matrix with columns that have L2 norm equal to one and the right matrix with rows that have L2 norm equal to one. You may calculate the values however you like.
+    
+    \begin{tcolorbox}[fit,height=8cm, width=15.5cm, blank, borderline={1pt}{-2pt}]
+    %solution 
+    
+    \end{tcolorbox}
+    
+    \item \textbf{[2 pts]} What is the first principal component of the data set?
+
+    \begin{tcolorbox}[fit,height=1.5cm, width=8cm, blank, borderline={1pt}{-2pt}]
+        %solution 
+
+    \end{tcolorbox}
+
+\clearpage
+
+    \item \textbf{[3 pts]} If we project the original data set onto 1-D space using the first principal component, what is the variance of the projected data? 
+    
+    \begin{tcolorbox}[fit,height=1cm, width=4cm, blank, borderline={1pt}{-2pt}]
+            %solution 
+
+    \end{tcolorbox}
+
+    Optional space to show your work:
+    \begin{tcolorbox}[fit,height=4cm, width=15.5cm, blank, borderline={1pt}{-2pt}]
+        %solution 
+
+    \end{tcolorbox}
+
+    
+    \item \textbf{[3 pts]} For the projected data in the previous part, what is the reconstruction error?
+    
+    \begin{tcolorbox}[fit,height=1cm, width=4cm, blank, borderline={1pt}{-2pt}]
+            %solution 
+
+    \end{tcolorbox}
+    
+    Optional space to show your work:
+    \begin{tcolorbox}[fit,height=4cm, width=15.5cm, blank, borderline={1pt}{-2pt}]
+        %solution 
+
+    \end{tcolorbox}
+\end{enumerate}
+    

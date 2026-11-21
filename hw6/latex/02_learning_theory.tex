@@ -1,0 +1,40 @@
+\section{Learning Theory [24 points]}
+
+\begin{enumerate}
+    \item Recall that a set of points is \emph{shattered} by a class of functions $\mathcal{H}$ if all possible $\{-1, +1\}$ labellings of the points can be produced by some function in $\mathcal{H}$. The Vapnik-Chervonenkis (VC) dimension $d_{VC}(\mathcal{H})$ is the size of the largest set of points that can be shattered by the hypothesis set $\mathcal{H}$. Also recall that the growth function $g_{\mathcal{H}}(m)$ of $\mathcal{H}$ is defined as the maximum number of distinct labellings $\mathcal{H}$ can induce on any set of $m$ data points.
+
+    In this problem, we will explore the hypothesis set where each hypothesis is a combination of two simpler hypotheses. More precisely, given two hypotheses $h_1$ and $h_2$, we define a disjunction $h = h_1 \lor h_2$ as a new hypothesis that labels an example $+1$ only if either $h_1$ or $h_2$ give the label $+1$, otherwise, it is labeled $-1$. We can extend this to sets of hypotheses: given two sets of hypotheses $\mathcal{H}_1$ and $\mathcal{H}_2$, define $\mathcal{H}_1\sqcup \mathcal{H}_2=\{h_1 \lor h_2\mid h_1\in\mathcal{H}_1, h_2\in\mathcal{H}_2\}$ as the set of all disjunctions of hypothesis pairs from the two classes $\mathcal{H}_1$ and $\mathcal{H}_2$.
+    
+    \begin{enumerate}
+        \item {\bf [8 points]} Show that for any $m$ and any pair of hypothesis sets $\mathcal{H}_1$ and $\mathcal{H}_2$, if $\mathcal{H}^*=\mathcal{H}_1\sqcup \mathcal{H}_2$ then $g_{\mathcal{H^*}}(m)\le g_{\mathcal{H}_1}(m)g_{\mathcal{H}_2}(m)$.
+        
+        \begin{tcolorbox}[fit,height=10cm, width=15cm, blank, borderline={1pt}{-2pt},nobeforeafter]
+        %solution
+        \end{tcolorbox}
+
+        \newpage
+        
+        \item {\bf [8 points]} Let $\mathcal{H}$ be a hypothesis space with VC dimension $d\geq 1$. Define $\mathcal{H}^*=\mathcal{H}\sqcup \mathcal{H}$ as the hypothesis space produced by all disjunctions of pairs of hypotheses from $\mathcal{H}$. Show that the VC dimension $d_*$ of $\mathcal{H}^*$ is bounded by $O(d\log(d+1))$. You may use the result from the question above. {\bf Hint:} If a set $S$ of $d_*$ points is shattered by $\mathcal{H}^*$, then $g_{\mathcal{H}^*}(d_*)=2^{d_*}$. For $m\geq d$, the Sauer--Shelah lemma gives $g_{\mathcal{H}}(m)\leq (em/d)^d$.
+        
+        \begin{tcolorbox}[fit,height=10cm, width=15cm, blank, borderline={1pt}{-2pt},nobeforeafter]
+        %solution
+        \end{tcolorbox}
+        
+    \end{enumerate}
+    
+    \item {\bf [4 points]} Consider the set of all positive circles in $\mathbb{R}^2$ i.e. circles where the interior is classified as positive and everything else is classified as negative. What is the VC-dimension of this hypothesis set? \textbf{For full credit, you must justify your answer}.
+    
+    \begin{tcolorbox}[fit,height=6cm, width=16cm, blank, borderline={1pt}{-2pt},nobeforeafter]
+        %solution
+    \end{tcolorbox}
+    
+
+    \newpage
+    
+    \item {\bf [4 points]} Consider the hypothesis set implicitly defined by the $k$-NN algorithm for $k = 1$ using the Euclidean distance metric. What is the VC-dimension of this hypothesis set? \textbf{For full credit, you must justify your answer}.
+    
+    \begin{tcolorbox}[fit,height=6cm, width=16cm, blank, borderline={1pt}{-2pt},nobeforeafter]
+        %solution
+    \end{tcolorbox}
+    
+\end{enumerate}
