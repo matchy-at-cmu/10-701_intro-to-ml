@@ -1,5 +1,4 @@
 {
-  "tinymist.rootPath": "${workspaceFolder}/cheatsheets",
   "latex-workshop.latex.recipe.default": "first",
   "latex-workshop.latex.recipes": [
     {
