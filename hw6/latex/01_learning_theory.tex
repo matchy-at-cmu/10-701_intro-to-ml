@@ -1,40 +1,120 @@
 \section{Learning Theory [24 points]}
 
 \begin{enumerate}
-    \item Recall that a set of points is \emph{shattered} by a class of functions $\mathcal{H}$ if all possible $\{-1, +1\}$ labellings of the points can be produced by some function in $\mathcal{H}$. The Vapnik-Chervonenkis (VC) dimension $d_{VC}(\mathcal{H})$ is the size of the largest set of points that can be shattered by the hypothesis set $\mathcal{H}$. Also recall that the growth function $g_{\mathcal{H}}(m)$ of $\mathcal{H}$ is defined as the maximum number of distinct labellings $\mathcal{H}$ can induce on any set of $m$ data points.
+\item Recall that a set of points is \emph{shattered} by a class of functions $\mathcal{H}$ if all possible $\{-1, +1\}$ labellings of the points can be produced by some function in $\mathcal{H}$. The Vapnik-Chervonenkis (VC) dimension $d_{VC}(\mathcal{H})$ is the size of the largest set of points that can be shattered by the hypothesis set $\mathcal{H}$. Also recall that the growth function $g_{\mathcal{H}}(m)$ of $\mathcal{H}$ is defined as the maximum number of distinct labellings $\mathcal{H}$ can induce on any set of $m$ data points.
 
-    In this problem, we will explore the hypothesis set where each hypothesis is a combination of two simpler hypotheses. More precisely, given two hypotheses $h_1$ and $h_2$, we define a disjunction $h = h_1 \lor h_2$ as a new hypothesis that labels an example $+1$ only if either $h_1$ or $h_2$ give the label $+1$, otherwise, it is labeled $-1$. We can extend this to sets of hypotheses: given two sets of hypotheses $\mathcal{H}_1$ and $\mathcal{H}_2$, define $\mathcal{H}_1\sqcup \mathcal{H}_2=\{h_1 \lor h_2\mid h_1\in\mathcal{H}_1, h_2\in\mathcal{H}_2\}$ as the set of all disjunctions of hypothesis pairs from the two classes $\mathcal{H}_1$ and $\mathcal{H}_2$.
-    
-    \begin{enumerate}
-        \item {\bf [8 points]} Show that for any $m$ and any pair of hypothesis sets $\mathcal{H}_1$ and $\mathcal{H}_2$, if $\mathcal{H}^*=\mathcal{H}_1\sqcup \mathcal{H}_2$ then $g_{\mathcal{H^*}}(m)\le g_{\mathcal{H}_1}(m)g_{\mathcal{H}_2}(m)$.
-        
-        \begin{tcolorbox}[fit,height=10cm, width=15cm, blank, borderline={1pt}{-2pt},nobeforeafter]
-        %solution
-        \end{tcolorbox}
+In this problem, we will explore the hypothesis set where each hypothesis is a combination of two simpler hypotheses. More precisely, given two hypotheses $h_1$ and $h_2$, we define a disjunction $h = h_1 \lor h_2$ as a new hypothesis that labels an example $+1$ only if either $h_1$ or $h_2$ give the label $+1$, otherwise, it is labeled $-1$. We can extend this to sets of hypotheses: given two sets of hypotheses $\mathcal{H}_1$ and $\mathcal{H}_2$, define $\mathcal{H}_1\sqcup \mathcal{H}_2=\{h_1 \lor h_2\mid h_1\in\mathcal{H}_1, h_2\in\mathcal{H}_2\}$ as the set of all disjunctions of hypothesis pairs from the two classes $\mathcal{H}_1$ and $\mathcal{H}_2$.
 
-        \newpage
-        
-        \item {\bf [8 points]} Let $\mathcal{H}$ be a hypothesis space with VC dimension $d\geq 1$. Define $\mathcal{H}^*=\mathcal{H}\sqcup \mathcal{H}$ as the hypothesis space produced by all disjunctions of pairs of hypotheses from $\mathcal{H}$. Show that the VC dimension $d_*$ of $\mathcal{H}^*$ is bounded by $O(d\log(d+1))$. You may use the result from the question above. {\bf Hint:} If a set $S$ of $d_*$ points is shattered by $\mathcal{H}^*$, then $g_{\mathcal{H}^*}(d_*)=2^{d_*}$. For $m\geq d$, the Sauer--Shelah lemma gives $g_{\mathcal{H}}(m)\leq (em/d)^d$.
-        
-        \begin{tcolorbox}[fit,height=10cm, width=15cm, blank, borderline={1pt}{-2pt},nobeforeafter]
-        %solution
-        \end{tcolorbox}
-        
-    \end{enumerate}
-    
-    \item {\bf [4 points]} Consider the set of all positive circles in $\mathbb{R}^2$ i.e. circles where the interior is classified as positive and everything else is classified as negative. What is the VC-dimension of this hypothesis set? \textbf{For full credit, you must justify your answer}.
-    
-    \begin{tcolorbox}[fit,height=6cm, width=16cm, blank, borderline={1pt}{-2pt},nobeforeafter]
-        %solution
-    \end{tcolorbox}
-    
+\begin{enumerate}
+\item {\bf [8 points]} Show that for any $m$ and any pair of hypothesis sets $\mathcal{H}_1$ and $\mathcal{H}_2$, if $\mathcal{H}^*=\mathcal{H}_1\sqcup \mathcal{H}_2$ then $g_{\mathcal{H^*}}(m)\le g_{\mathcal{H}_1}(m)g_{\mathcal{H}_2}(m)$.
 
-    \newpage
-    
-    \item {\bf [4 points]} Consider the hypothesis set implicitly defined by the $k$-NN algorithm for $k = 1$ using the Euclidean distance metric. What is the VC-dimension of this hypothesis set? \textbf{For full credit, you must justify your answer}.
-    
-    \begin{tcolorbox}[fit,height=6cm, width=16cm, blank, borderline={1pt}{-2pt},nobeforeafter]
-        %solution
-    \end{tcolorbox}
-    
+\begin{tcolorbox}[fit,height=10cm, width=15cm, blank, borderline={1pt}{-2pt},nobeforeafter]
+%solution
+\begin{answer}
+Given a set $S = \{x_1, \cdots, x_m\}$, for any hypothesis $h$ it will induce a labeling vector $v = (h(x_1), \cdots, h(x_m))$ on $S$. All the $h \in \mathcal{H}$ collectively will induce a set of labeling vectors. We hereby denote the set of all the labeling vectors induced by $\mathcal{H}_1$ and $\mathcal{H}_2$ on $S$ as $L_1(S)$, $L_2(S)$, respectively. Let $L_*(S)$ be the corresponding set for $\mathcal{H}^* = \mathcal{H}_1 \sqcup \mathcal{H}_2 = \{
+  h_1 \lor h_2 | h_1 \in \mathcal{H}_1, h_2 \in \mathcal{H}_2
+\}$.\\
+
+Each labeling vector in $L_*(S)$ is obtained by taking the coordinate-wise \texttt{OR} of some $v_1 \in L_1(S)$ and $v_2 \in L_2(S)$. There are exactly $|L_1(S)||L_2(S)|$ such pairs, and each pair produces one output vector. Obviously, by the nature of \texttt{OR} logic, different pairs can produce the same vector. Hence we have:
+
+\[
+|L_*(S)| \leq |L_1(S)||L_2(S)|
+\]
+
+And, by the definition of growth function, $|L_i(S)| \leq g_{H_i}(m)$, we have
+
+\[
+|L_*(S)| \leq |L_1(S)||L_2(S)| \leq g_{\mathcal{H}_1}(m)g_{\mathcal{H}_2}(m)
+\]
+
+This bound holds for every set $S$ of size $m$. \\
+
+Combining all the facts, we have
+\[
+g_{\mathcal{H}^*}(m) = \max_{|S| = m} |L_*(S)| \leq g_{\mathcal{H}_1}(m)g_{\mathcal{H}_2}(m)
+\]
+\end{answer}
+\end{tcolorbox}
+
+\newpage
+
+\item {\bf [8 points]} Let $\mathcal{H}$ be a hypothesis space with VC dimension $d\geq 1$. Define $\mathcal{H}^*=\mathcal{H}\sqcup \mathcal{H}$ as the hypothesis space produced by all disjunctions of pairs of hypotheses from $\mathcal{H}$. Show that the VC dimension $d_*$ of $\mathcal{H}^*$ is bounded by $O(d\log(d+1))$. You may use the result from the question above. {\bf Hint:} If a set $S$ of $d_*$ points is shattered by $\mathcal{H}^*$, then $g_{\mathcal{H}^*}(d_*)=2^{d_*}$. For $m\geq d$, the Sauer--Shelah lemma gives $g_{\mathcal{H}}(m)\leq (em/d)^d$.
+
+\begin{tcolorbox}[width=\linewidth, blank, borderline={1pt}{-2pt},nobeforeafter]
+%solution
+\begin{answer}
+% show that VC dimension of H* is bounded
+% H has VC dimension d. VC dimension is the zie of the largest set of points that can be shattered by H
+% i.e. all labelings in S with dim d can be induced by h in H
+With (a) and the Sauer-Shelah lemma, for $m \geq d$ we have:
+\[
+g_{\mathcal{H}^*}(m) \leq g_{\mathcal{H}}(m)^2 \leq \left( \frac{em}{d}\right)^{2d}
+\]
+Let $m = Cd$ where $C$ is some positive integer constants. The upper bound would then be $\left((eC)^2\right)^d$.
+
+Shattering a set of $m$ points requires all $2^m = (2^C)^d$ possible labelings. Choosing $C = 10$ ($m = 10d \geq d$) for convenience, since $e < 3$ we have $(10e)^2 < 900 < 1024 = 2^{10}$. Therefore:
+\[
+    g_{\mathcal H^*}(10d) \le ((10e)^2)^d < 2^{10d}
+\]
+Hence, no set of $10d$ points can be shattered by $\mathcal{H}^*$. And any larger shattered set would contain a shattered subset of size $10d$, so $d_*$ must be smaller than $10d$. To put it in another way, $d_*$ is actually bounded by $O(d)$.
+
+Connecting back to the question, for $d \geq 1$, $\log_2(d+1)\geq 1$, so
+
+\[
+d_* < 10d \leq 10d \log_2(d+1)
+\]
+
+Hence $d_* = O(d\log(d+1))$; in fact the stronger bound $d_* = O(d)$ holds.
+
+\textcolor{black!35}{(I honestly don't know how to directly prove the bound in the shape of the original question.)}
+\qed
+\end{answer}
+\end{tcolorbox}
+
+\end{enumerate}
+
+\item {\bf [4 points]} Consider the set of all positive circles in $\mathbb{R}^2$ i.e. circles where the interior is classified as positive and everything else is classified as negative. What is the VC-dimension of this hypothesis set? \textbf{For full credit, you must justify your answer}.
+
+\begin{tcolorbox}[fit,height=6cm, width=16cm, blank, borderline={1pt}{-2pt},nobeforeafter]
+%solution
+\begin{answer}
+The VC dimension is $3$.
+
+\textbf{Lower bound} $\exists S$ with $|S| = 3$ that can be shattered by $\mathcal{H}$: Take the 3 vertices of an equilateral triangle with side length 1 (for convenience). All $2^3 = 8$ labelings can be realized.
+\begin{itemize}
+  \item All $-$: a small circile far away from the triangle.
+  \item 1 $+$: a small circle (e.g. radius 0.1) centered at the positive vertex
+  \item 2 $+$: circle centered at the midpoint of the 2 positive points, with radius slightly larger than $0.5$ but no larger than $\sqrt{3}/2$
+  \item All $+$: a huge circle covering all 3 points
+\end{itemize}
+
+\textbf{Upper bound} no $S$ with $|S| = 4$ is shattered by $\mathcal{H}$.: Either one of the 4 points lies in the convex hull of the other 3, or the 4 points form a convex quadrilateral.
+\begin{itemize}
+  \item concave: 1 point lies inside the triangle (or on the segment) formed by the other 3 . Since circle is convex, if all 3 other vertices are within the circle, that inside point is also inside the circle. Hecne the labeling ``outer 3 $+$, inner 1 $-$" is not realiazable.
+  \item convex: The 4 points form a convex quadrilateral $ABCD$. We show that the labelings
+        ``only $A, C$ positive'' and ``only $B, D$ positive'' cannot both be realized.
+        Suppose circle $D_1$ contains exactly $A, C$ and circle $D_2$ contains exactly $B, D$.
+        Then $A, C \in D_1 \setminus D_2$ and $B, D \in D_2 \setminus D_1$.
+        If the two circles intersect, the common chord separates $D_1 \setminus D_2$ from $D_2 \setminus D_1$. if they do not
+        intersect, some line separates them directly. Either way, a line separates
+        $\{A, C\}$ from $\{B, D\}$, so it also separates the segments $AC$ and $BD$.
+        But $AC$ and $BD$ are the diagonals of a convex quadrilateral, so they intersect.
+\end{itemize}
+
+In both cases some labeling is not realizable, so no set of 4 points is shattered.
+\end{answer}
+\end{tcolorbox}
+
+
+\newpage
+
+\item {\bf [4 points]} Consider the hypothesis set implicitly defined by the $k$-NN algorithm for $k = 1$ using the Euclidean distance metric. What is the VC-dimension of this hypothesis set? \textbf{For full credit, you must justify your answer}.
+
+\begin{tcolorbox}[fit,height=6cm, width=16cm, blank, borderline={1pt}{-2pt},nobeforeafter]
+%solution
+\begin{answer}
+For any $m$ distinct points and any labeling, use the labeled points themselves as the training set. Each $x_i$ is its own unique nearest neighbor (distance 0), so the 1-NN classifier outputs $y_i$ on $x_i$. Hence any set of $m$ points is shattered for every $m$, and the VC dimension is $\infty$.
+\end{answer}
+\end{tcolorbox}
+
 \end{enumerate}

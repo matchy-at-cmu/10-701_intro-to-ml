@@ -1,82 +1,174 @@
 \section{PCA [15 pts]}
 
 \begin{enumerate}[noitemsep]
-    \item \textbf{[3 pts]} Principal component analysis is a dimensionality reduction method that projects a dataset into its highest variance components. You are given the following 2D datasets; draw the first and second principal components on each plot. Be sure to label which vector is the first principal component and which is the second. \\
-    
-    \begin{figure}[H]
+\item \textbf{[3 pts]} Principal component analysis is a dimensionality reduction method that projects a dataset into its highest variance components. You are given the following 2D datasets; draw the first and second principal components on each plot. Be sure to label which vector is the first principal component and which is the second. \\
 
-    \begin{subfigure}{0.5\textwidth}
-    \centering
-    \includegraphics [scale=0.5]{figures/pca1.png}
-    \caption{}
-    \end{subfigure}
-    \begin{subfigure}{0.5\textwidth}
-    \centering
-    \includegraphics [scale=0.55]{figures/pca2.png}
-    \end{subfigure}
-    \end{figure}
+% \begin{figure}[H]
+% \begin{subfigure}{0.5\textwidth}
+% \centering
+% \includegraphics [scale=0.5]{figures/pca1.png}
+% \caption{}
+% \end{subfigure}
+% \begin{subfigure}{0.5\textwidth}
+% \centering
+% \includegraphics [scale=0.55]{figures/pca2.png}
+% \caption{}
+% \end{subfigure}
+% \end{figure}
+
+\begin{answer}
+% \textbf{Answer}:
+\begin{figure}[H]
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\node[anchor=south west, inner sep=0, font=\sffamily\small] (img) at (0,0)
+{\includegraphics[scale=0.5]{figures/pca1.png}};
+\begin{scope}[x={(img.south east)}, y={(img.north west)}]
+% \draw[help lines, xstep=0.05, ystep=0.05] (0,0) grid (1,1);
+\coordinate (m) at (0.55, 0.54);
+\draw[->, very thick, red]  (m) -- ++(0:2.5cm)  node[above] {PC1};
+\draw[->, very thick, red]  (m) -- ++(90:1cm)   node[right] {PC2};
+\end{scope}
+\end{tikzpicture}
+\caption{}
+\end{subfigure}%
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\node[anchor=south west, inner sep=0, font=\sffamily\small] (img) at (0,0)
+{\includegraphics[scale=0.55]{figures/pca2.png}};
+\begin{scope}[x={(img.south east)}, y={(img.north west)}]
+% \draw[help lines, xstep=0.05, ystep=0.05] (0,0) grid (1,1);
+\coordinate (m) at (0.56, 0.58);
+\def\ang{20}  % PC1 ANGLE
+\draw[->, very thick, red] (m) -- ++(\ang:2.5cm)  node[above] {PC1};
+\draw[->, very thick, red] (m) -- ++(\ang+90:1cm)   node[left]  {PC2};
+\end{scope}
+\end{tikzpicture}
+\caption{}
+\end{subfigure}
+\end{figure}
+\end{answer}
+
 
 \clearpage
 
-For the following questions, consider the following 6 data points in $\mathbb{R}^5$, represented as rows in a 6 x 5 matrix $X$ below: 
+For the following questions, consider the following 6 data points in $\mathbb{R}^5$, represented as rows in a 6 x 5 matrix $X$ below:
 
-$$X = \begin{bmatrix} 
--2 & -2 & -2 & 0 & 0 \\ 
+$$X = \begin{bmatrix}
+-2 & -2 & -2 & 0 & 0 \\
 -2 & -2 & -2 & 0 & 0 \\
 4 & 4 & 4 & 0 & 0 \\
 0 & 0 & 0 & -2 & -2 \\
 0 & 0 & 0 & 2 & 2 \\
-0 & 0 & 0 & 0 & 0 
+0 & 0 & 0 & 0 & 0
 \end{bmatrix}$$
-    
-    \item \textbf{[1 pts]} Is $X$ centered?
-    
-    $\circle$ Yes \qquad $\circle$ No \\
-    
-    
-    \item \textbf{[3 pts]} Write $X$ in its SVD form (a product of three matrices) where the dimensions of the three matrices are as small as possible such that $X$ may be recovered. \\
-    \\ 
-    Note: SVD decompositions are not unique. To help with grading (and with the rest of PCA below), write the left matrix with columns that have L2 norm equal to one and the right matrix with rows that have L2 norm equal to one. You may calculate the values however you like.
-    
-    \begin{tcolorbox}[fit,height=8cm, width=15.5cm, blank, borderline={1pt}{-2pt}]
-    %solution 
-    
-    \end{tcolorbox}
-    
-    \item \textbf{[2 pts]} What is the first principal component of the data set?
 
-    \begin{tcolorbox}[fit,height=1.5cm, width=8cm, blank, borderline={1pt}{-2pt}]
-        %solution 
+\item \textbf{[1 pts]} Is $X$ centered?
 
-    \end{tcolorbox}
+$\blackcircle$ Yes \qquad $\circle$ No \\
+
+
+\item \textbf{[3 pts]} Write $X$ in its SVD form (a product of three matrices) where the dimensions of the three matrices are as small as possible such that $X$ may be recovered. \\
+\\
+Note: SVD decompositions are not unique. To help with grading (and with the rest of PCA below), write the left matrix with columns that have L2 norm equal to one and the right matrix with rows that have L2 norm equal to one. You may calculate the values however you like.
+
+\begin{tcolorbox}[fit,height=8cm, width=15.5cm, blank, borderline={1pt}{-2pt}]
+%solution
+\begin{answer}
+$X$ has rank 2: rows 1–3 are multiples of $(1,1,1,0,0)$ and rows 4–5 are multiples of $(0,0,0,1,1)$, so the smallest SVD uses $6\times2$, $2\times2$, $2\times5$ matrices.
+
+
+\[
+X =
+\begin{bmatrix}
+-\frac{1}{\sqrt6} & 0\\
+-\frac{1}{\sqrt6} & 0\\
+\frac{2}{\sqrt6} & 0\\
+0 & -\frac{1}{\sqrt2}\\
+0 & \frac{1}{\sqrt2}\\
+0 & 0
+\end{bmatrix}
+\begin{bmatrix}
+6\sqrt2 & 0\\
+0 & 4
+\end{bmatrix}
+\begin{bmatrix}
+\frac{1}{\sqrt3} & \frac{1}{\sqrt3} & \frac{1}{\sqrt3} & 0 & 0\\
+0 & 0 & 0 & \frac{1}{\sqrt2} & \frac{1}{\sqrt2}
+\end{bmatrix}
+\]
+\end{answer}
+\end{tcolorbox}
+
+\item \textbf{[2 pts]} What is the first principal component of the data set?
+
+\begin{tcolorbox}[fit,height=1.5cm, width=8cm, blank, borderline={1pt}{-2pt}]
+%solution
+\begin{answer}
+\[
+v_1 = \frac{1}{\sqrt{3}}(1, 1, 1, 0, 0)^\top
+\]
+\end{answer}
+\end{tcolorbox}
 
 \clearpage
 
-    \item \textbf{[3 pts]} If we project the original data set onto 1-D space using the first principal component, what is the variance of the projected data? 
-    
-    \begin{tcolorbox}[fit,height=1cm, width=4cm, blank, borderline={1pt}{-2pt}]
-            %solution 
+\item \textbf{[3 pts]} If we project the original data set onto 1-D space using the first principal component, what is the variance of the projected data?
 
-    \end{tcolorbox}
+\begin{tcolorbox}[fit,height=1cm, width=4cm, blank, borderline={1pt}{-2pt}]
+%solution
+\begin{answer}
+\[
+12
+\]
+\end{answer}
+\end{tcolorbox}
 
-    Optional space to show your work:
-    \begin{tcolorbox}[fit,height=4cm, width=15.5cm, blank, borderline={1pt}{-2pt}]
-        %solution 
+Optional space to show your work:
+\begin{tcolorbox}[fit,height=4cm, width=15.5cm, blank, borderline={1pt}{-2pt}]
+%solution
+\begin{answer}
+The first principal component is $v_1 = \frac{1}{\sqrt3}(1,1,1,0,0)^\top$.
+Projecting each point gives $z_i = x_i^\top v_1$:\\
+$z_1 = z_2 = \frac{1}{\sqrt3}(-6) = -2\sqrt3$,
+$z_3 = \frac{1}{\sqrt3}(12) = 4\sqrt3$, and $z_4 = z_5 = z_6 = 0$.
+\[\bar z = \frac16(-2\sqrt3-2\sqrt3+4\sqrt3) = 0\]
 
-    \end{tcolorbox}
+\[
+\mathrm{Var}(z) = \frac1N\sum_{i=1}^N z_i^2 = \frac16(12+12+48) = \frac{72}{6} = 12 .
+\]
+\end{answer}
+\end{tcolorbox}
 
-    
-    \item \textbf{[3 pts]} For the projected data in the previous part, what is the reconstruction error?
-    
-    \begin{tcolorbox}[fit,height=1cm, width=4cm, blank, borderline={1pt}{-2pt}]
-            %solution 
 
-    \end{tcolorbox}
-    
-    Optional space to show your work:
-    \begin{tcolorbox}[fit,height=4cm, width=15.5cm, blank, borderline={1pt}{-2pt}]
-        %solution 
+\item \textbf{[3 pts]} For the projected data in the previous part, what is the reconstruction error?
 
-    \end{tcolorbox}
+\begin{tcolorbox}[fit,height=1cm, width=4cm, blank, borderline={1pt}{-2pt}]
+%solution
+\begin{answer}
+\[
+\frac{8}{3}
+\]
+\end{answer}
+\end{tcolorbox}
+
+Optional space to show your work:
+\begin{tcolorbox}[fit,height=4cm, width=15.5cm, blank, borderline={1pt}{-2pt}]
+%solution
+\begin{answer}
+$\hat x_i = z_i v_1$.\\
+$\hat x_1 = \hat x_2 = -2\sqrt3\cdot\frac{1}{\sqrt3}(1,1,1,0,0) = (-2,-2,-2,0,0) = x_1 = x_2$
+and $\hat x_3 = (4,4,4,0,0) = x_3$. Row 6 is $0$ anyway.\\
+Rows 4 and 5 have $z_4 = z_5 = 0$, so $\hat x_4 = \hat x_5 = 0$ and
+$\|x_4-\hat x_4\|^2 = \|x_5-\hat x_5\|^2 = 2^2+2^2 = 8$.
+
+The mean-squared reconstruction error is
+\[
+\frac1N\sum_{i=1}^N \|x_i-\hat x_i\|^2 = \frac16(0+0+0+8+8+0) = \frac{16}{6} = \frac83 .
+\]
+\end{answer}
+\end{tcolorbox}
 \end{enumerate}
-    
