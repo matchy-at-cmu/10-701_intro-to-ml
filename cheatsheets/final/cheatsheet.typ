@@ -1,4 +1,4 @@
-#import "/template.typ": cheatsheet
+#import "/cheatsheets/template.typ": cheatsheet
 
 #show: cheatsheet.with(
   title: [10-701 Introduction to Machine Learning],

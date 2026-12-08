@@ -1,2 +1,2 @@
 = Fairness
-#text(fill: gray)[…]
+test $A = pi r^2$
