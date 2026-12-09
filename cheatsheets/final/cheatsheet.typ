@@ -14,3 +14,5 @@
 #include "sections/06-large-models.typ"
 #include "sections/07-reinforcement-learning.typ"
 #include "sections/08-learning-theory.typ"
+#include "sections/09-autoencoders-dim-reduction.typ"
+#include "sections/10-ensemble-bootstrap.typ"
