@@ -37,7 +37,12 @@
     )),
   )
 
-  set text(size: font_size, font: "Libertinus Serif")
+set text(
+  size: font_size,
+  font: ("Libertinus Serif", "Sarasa UI SC"), // 先匹配英文字体，找不到字形时回退到中文字体
+  lang: "zh",
+  region: "cn", // 简体中文用 "cn"，繁体可用 "tw" 或 "hk"
+)
 
   set terms(hanging-indent: 0mm)
 
