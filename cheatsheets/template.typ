@@ -44,6 +44,11 @@ set text(
   region: "cn", // 简体中文用 "cn"，繁体可用 "tw" 或 "hk"
 )
 
+set table(
+  inset: (x: 1pt, y:1pt),
+  stroke: 0.4pt + gray
+)
+
   set terms(hanging-indent: 0mm)
 
   show outline.entry.where(level: 1): set text(weight: "bold")

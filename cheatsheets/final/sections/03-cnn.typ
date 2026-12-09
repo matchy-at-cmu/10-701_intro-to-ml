@@ -1,2 +1,0 @@
-= CNN
-#text(fill: gray)[…]

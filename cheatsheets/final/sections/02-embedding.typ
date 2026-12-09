@@ -1,2 +1,0 @@
-= Embedding
-#text(fill: gray)[…]
