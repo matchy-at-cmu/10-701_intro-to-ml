@@ -8,7 +8,7 @@
   authors: (),
 
   // The article's paper size. Also affects the margins.
-  paper-size: "a4",
+  paper-size: "us-letter",
 
   // The content.
   body

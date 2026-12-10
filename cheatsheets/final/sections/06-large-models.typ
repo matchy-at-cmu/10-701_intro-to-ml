@@ -1,2 +1,14 @@
 = Large Models
-#text(fill: gray)[…]
+*Before training.* Curate data (Llama 3: 15T tokens): dedup (per document), quality filter, mixture weights. Filtering with a prior model can amplify its flaws. Best models can overfit / fit random data $->$ regularize: weight decay, early stopping. \
+*Scaling laws.* Compute $C approx 6 N D$ ($N$ params, $D$ tokens; slides: $C prop N D$). Can't hyper-search at full size $->$ fit power laws on small runs and extrapolate. *IsoFLOP* curve: fix $C$, loss vs $N$ is a valley; Chinchilla: $N_"opt" prop C^(0.49)$, $D_"opt" prop C^(0.51)$ $->$ grow $N$ and $D$ together ($approx 20$ tokens/param). Small/edge models: deliberately *over-train* (cheaper inference). \
+*Training stages.*
++ *Pre-training*: proxy task (next-token) on huge unlabeled data $->$ model imitates its corpus (old idea: greedy layer-wise AE pre-training, 2006).
++ *SFT*: same next-token loss on small curated demos (chats, refusals, CoT traces, code, tool calls).
++ *RLHF*: pairwise prefs (prompt, A, B, which better) $->$ train *reward/preference model* $f_theta$ (classifier, Bradley–Terry style: $P(A succ B) = sigma(f_theta (A) - f_theta (B))$) $->$ RL with $f_theta$ as reward (direct human-in-loop RL impractical: too many reward calls).
++ *RLVR*: program checks answer (math, unit tests, type checker): cheap, so more RL; but hackable / right-by-accident / ignores explanation quality. Combine: HF for style, VR for correctness (DeepSeek-R1-Zero).
+*Exposure bias.* Trained on true prefixes, generates from its own $->$ small errors push it off-distribution, errors compound (ALVINN/NAVLAB 1988: no data on recovering from road edge; fix: synthetic re-rendered views). Fix: feedback on the model's *own* rollouts (DAgger, RL). \
+*Reasoning tokens* = hidden scratch buffer: SFT examples of reasoning, then RLVR. Enables *test-time scaling* (more reasoning tokens $->$ better, up to a ceiling). \
+*Systems.* Data/model/expert parallelism, blockwise attention, mixed precision, rematerialization (checkpointing), gradient accumulation, kernel fusion. \
+*KV cache:* store past keys and values at every layer (not queries: new token needs only its own $q$). Can't evict tokens independently. Prefix cache = reuse across requests with same prefix. *Prefill* (prompt known: parallel) vs *decode* (one token at a time, memory-bound). \
+*Speculative decoding:* cheap draft model proposes 5–10 tokens; big model scores them in one parallel pass; keep longest agreeing prefix. Lower latency, more total compute; output same as big model. \
+*LLM as classifier* (few labels): template $(x, y) ->$ text ("the product is red and 12 cm tall"), answer tokens "yes"/"no", compare $P("yes"|"prompt") > P("no"|"prompt")$. *Pattern-based fine-tuning*: small lr, few epochs (beats new head for tiny data). *In-context learning*: examples in prompt, no training, API-only OK; good for few examples. FT wins with more data; stronger base model $->$ ICL competitive longer. *LoRA*: learn low-rank $Delta W = B A$.

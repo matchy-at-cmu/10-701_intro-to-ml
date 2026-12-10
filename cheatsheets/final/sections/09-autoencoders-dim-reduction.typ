@@ -1,7 +1,17 @@
-= Autoencoder
-
-= PCA
-
-= k-means
-
-= VAE
+= Unsupervised Learning
+*Linear autoencoder.* Rows of $X in RR^(n times d)$ = examples. Code $u_i = W x_i in RR^k$, reconstruction $hat(x)_i = V u_i$. $min_(U,V) norm(X - U V^T)_F^2$ (solve by SGD or alternating least squares = block coordinate descent). For fixed $V$, best code is regression: $u_i = (V^T V)^(-1) V^T x_i$ (linear in $x_i$; $= V^T x_i$ if $V$ orthonormal) $->$ set $W$ from $V$. Bias: optimal = center data, $x <- x - macron(x)$, add $macron(x)$ back. Not unique: $U V^T = (U S)(V S^(-T))^T$ for any invertible $S$ $->$ conventions: orthogonal columns, unit-norm $V$, sort by norm, sign flips free. \
+*PCA* (center first!). 1st PC: $v_1 = arg min_(norm(v)=1) sum_i norm(x_i - (v^T x_i) v)^2$; $k$-th: same on residuals, orthogonal to previous. Three equivalent views:
++ min reconstruction error $<=>$ max variance of projections (Pythagoras: $norm(x)^2 = (v^T x)^2 + norm(x - (v^T x) v)^2$),
++ $max_(norm(v)=1) v^T Sigma v$, $Sigma = 1/n X^T X$,
++ top eigenvectors of $Sigma$; eigenvalue $lambda_j$ = variance along $v_j$ (= *principal value*).
+$sum_j lambda_j = "tr"(Sigma)$ = total variance. Explained ratio $lambda_j \/ sum_i lambda_i$ (plot cumulative to pick $k$). Recon. error with $k$ comps $= sum_(j>k) lambda_j$ (per example, avg); total over data $= n sum_(j>k) lambda_j$. Gaussian picture: PCs = ellipse axes, $lambda$ = axis length$""^2$. \
+*Projection / reconstruction:* $z = V_k^T (x - macron(x))$, $hat(x) = macron(x) + V_k z$. \
+*SVD* $X = U Sigma V^T$ ($U$: $n times r$ orthonormal cols, $Sigma$ diag $sigma_1 >= sigma_2 >= ... > 0$, $V$: $d times r$). PC directions = columns of $V$ (right sing. vectors); $X^T X = V Sigma^2 V^T$ $->$ $lambda_j = sigma_j^2 \/ n$; scores $X V = U Sigma$. Rank-$k$ truncation = best rank-$k$ approx (Eckart–Young). Compact SVD: keep only $sigma > 0$. Trick: rank-1 blocks (identical rows) $->$ write $X$ as sum of $sigma u v^T$ by hand. \
+*k-means* = discrete autoencoder / vector quantization: code $z_i in {e_1, ..., e_k}$ one-hot, $hat(x)_i = V z_i$ = nearest center.
+$ min_(V, Z) sum_i norm(x_i - V z_i)^2 = sum_i min_j norm(x_i - v_j)^2 $
+Block coordinate descent: (1) assign each $x_i$ to nearest center (Voronoi cell); (2) $v_j$ = mean of assigned points. Objective never increases, finitely many assignments $->$ converges, but *non-convex* $->$ local optima, depends on init. Codebook = all training points $->$ 1-NN. Uses: topic modeling, protein families, community detection, fraud, astronomy. \
+*Init:* (1) random data points: $P("one per cluster") approx k!\/k^k approx e^(-k)$ — bad as $k$ grows; (2) furthest point: hits outliers; (3) *k-means++*: first center random, next $x$ w.p. $prop D(x)^2$ (dist. to nearest chosen center; recompute after each pick) $->$ $O(log k)$-approx in expectation; (4) + swaps / over-initialize then prune $->$ constant-factor approx. \
+*Deep AE:* $hat(x) = g_phi (f_theta (x))$ with CNN/transformer parts, train on $norm(x - hat(x))^2$. \
+*VAE.* Prior $p(z) = cal(N)(0, I)$, decoder $p_theta (x|z)$, encoder $q_phi (z|x) approx p_theta (z|x)$. $ln p_theta (x) = ln integral p(z) p_theta (x|z) d z$ intractable; Jensen ($ln$ concave):
+$ ln p_theta (x) >= EE_(q)[ln p_theta (x|z)] - "KL"(q_phi (z|x) || p(z)) = "ELBO" $
+First term = reconstruction, KL = regularizer to prior. Gap $= "KL"(q || p_theta (z|x))$; tight when $q$ = exact posterior (EM for GMM does this). Encoder = *amortized* inference. *Reparameterization:* $z = mu_phi (x) + sigma_phi (x) dot.o epsilon$, $epsilon ~ cal(N)(0, I)$ $->$ backprop through sampling; needs continuous $z$. Generate: sample $z ~ p(z)$, decode.
