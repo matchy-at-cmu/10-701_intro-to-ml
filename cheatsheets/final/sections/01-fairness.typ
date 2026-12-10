@@ -9,7 +9,7 @@
   [*PPV* (Precision) = TP / (TP + FP)], [*FDR* Discovery Rate= FP / (TP + FP)],
   [*NPV* = TN / (FN + TN)], [*FOR* Omission Rate = FN / (FN + TN)],
 )
-*ROC*: plotting FPR(x) vs TPR(y)
+*ROC*: plotting FPR(x) vs TPR(y) as threshold $tau$ down, (0,0) #sym.arrow (1,1), both non-decreasing; diagonal = random.
 
 = Fairness
 *Types of (Un)fairness* (SILVER BULLET: monitor + better data)\
@@ -48,8 +48,9 @@ _Independence, Separation, Sufficiency 都是 distributive fairness_
 
 === Independence
 - *Pre*: edit labels / resample / reweight $arrow.r Y perp A$ (demographic parity).
-- *In*: penalty $min_w L + lambda "MI"(A, h)$; or *invariant pred.* ($P("pred"|A)$) / *invariant representation.* ($P("last layer"|A)$) across groups via *adversary* ($min_w max_phi L(w) + lambda D(phi)$, diff. SGD `lr`s).
-- *Post*: diff. threshold $tau$ per group #sym.arrow.l.r procedural fairness
+- *In*: penalty $min_w L + lambda "MI"(A, h)$; or *invariant pred.* ($P("pred"|A)$) / *invariant representation.* ($P("last layer"|A)$) across groups via *adversary* ($min_w max_phi L(w) + lambda D(phi)$, diff. SGD `lr`s). #sym.arrow compare with guessing the "most" group.
+  - _Note_: adversary failure is evidence about this adversary's capability, not proof that the distb' of $z$ are identical. Maybe it's bcuz the adversary is just weak.
+- *Post*: diff. threshold $tau$ per group #sym.arrow.l.r procedural fairness, *need to know $A$ during decision*!
 - *Problem*: lazy behavior bcuz ignores $Y$ (no correctness guarantee)
 
 === Separation
@@ -62,3 +63,10 @@ $h(X, A) perp A | Y$: *equal FPR & FNR* (TPR) across groups (*Equalized Odds*).
 $Y perp A | h(X, A)$: *equal PPV & NPV* across groups
 - equiv to *Calibration* : $P(Y = 1 | "score"_w(X, A) = tau)$ i.e. score = true prob. If a classifier is calibrated _within each group_ then it's sufficient.
 - *How to calibrate*(_post-training_): Fit a *monotone function* $bb(R) -> [0, 1]$ (e.g., binning / Platt scaling) *within each group* $A=a$. *Caveats*: (1) calibrating on biased data = *mimicking bias*; (2) calibration (sufficiency) #sym.arrow.l.r seperation
+
+== Incompatibility b/w Independence, seperation and Sufficiency
+#let PPV = $P P V$
+#let TPR = $T P R$
+#let FPR = $F P R$
+$ PPV = (TPR dot p) / (TPR dot p + FPR dot (1- p)) $
+p is base true label rate. if ensures separation, TPR = FPR between all groups, then if base rate $p$ is different, PPV will be different, thus not satisfying sufficiency
