@@ -595,3 +595,6 @@ $RECYCLE.BIN/
 
 # Archive files
 *.zip
+
+# MacOS
+.DS_Store
