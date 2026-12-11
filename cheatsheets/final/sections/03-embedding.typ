@@ -1,28 +1,8 @@
-= Embedding
-- *motivation*: need to handle variable length input #sym.arrow discrete tokens, use tokens combination #sym.arrow map 1 token to vector $in bb(R)^d, d << |"vocab"|$
-- *how*: linear map $bb(R)^("vocab size") arrow bb(R)^("embedding size")$
-// == Proxy (surrogate) task
-// Not the task we care about, but related to the true task, with plentiful, cheap, unlabeled data. Gives the true task a better inductive bias.
-// - *Next-token prediction*: predict next word from previous ones (GPT).
-// - *Masked token prediction*: hide a word, guess it from both sides (Word2Vec).
-// - *Autoencoder*: reconstruct $x$ through a bottleneck.
-
-// == Multi-task vs. pre-train / fine-tune
-// *Multi-task*: shared trunk, one head per task,
-// $ J = J_"true" + lambda J_"proxy", quad lambda "small" $
-// (+) regularizes, no forgetting. (−) proxy is expensive and must be retrained with each true task.
-
-// *Pre-train* on proxy, then *fine-tune* on true task with a new head. Pre-training = a much better init; SGD moves params a little, so it is not erased at once. (+) train once, fine-tune many tasks. (−) *forgetting*. Fixes: lr $>= 10 times$ smaller + early stopping; or freeze weights, learn a regularized offset (weight decay, or low rank = *LoRA*). Cheapest: freeze all, train a linear classifier on hidden states (usually worse than full fine-tune).
-
-// == Autoencoder models
-// *Linear AE*: $u = V x$, $hat(x) = W u$,
-// $ min_(V, W) sum_i norm(W V x^((i)) - x^((i)))^2 $
-// Closely related to *PCA*: basis points along max spread. Ambiguous, fix with $V = W^top$.
-
-// *Bag of words*: $x = sum$ one-hots, so $u = sum$ embeddings. Sum ignores order: keeps which words and counts only.
-
-// *LSA*: linear AE on BoW; drop stopwords, IDF-weight rare words, no mean-centering.
-
-// *Word2Vec*: masked token prediction, encoder and decoder share $V$. $z = sum_("context" c) v_c$,
-// $ P(y | "ctx") = exp(z dot v_y) / (sum_(y') exp(z dot v_(y'))) $
-// SGD pulls context words and answer together, pushes all others apart. Softmax over dot products = same search as attention.
+= Embedding & Pre-training
+*Embedding*: variable-length input $arrow$ discrete tokens $arrow$ $RR^(|"vocab"|) arrow RR^d$ ($d << |"vocab"|$).\
+*BoW vs LSA*: *Bag of words* counts words only ($sum$ one-hots; loses word order, sparse high-dim); *LSA* takes low-rank approx (dim reduction) of term×doc matrix $arrow$ dense low-dim rep where similar words sit close (remove stopwords + IDF weighting).\
+*Proxy task*: auxiliary task with free auto-generated labels (next-token / masked token / autoencoding). 3 criteria for a good proxy: *(1)* cheap & abundant; *(2)* forces useful features; *(3)* no trivial shortcut. *Multi-task*: $J = J_"true" + lambda J_"proxy"$ (avoids forgetting, higher cost); *Pre-train + Fine-tune*: prevent forgetting via small lr ($>=10 times$ smaller), early stopping, freeze encoder / LoRA.\
+*LoRA*: freeze $W in RR^(d times k)$, learn low-rank $Delta W = B A$ ($B in RR^(d times r), A in RR^(r times k), r << d,k$). Trainable params $= r(d+k)$ (fraction $r\/k + r\/d$), $"rank"(Delta W) <= r$. *Why init $B=0$*: starts at $Delta W = 0$ (exact pre-trained model, stable start).\
+*Word2Vec (CBOW) Gradient*: $z = sum_(c in "ctx") v_c$ (context embeddings 和), $v_y$ (token $y$ embedding), $y^*$ (true token). $P(y|"ctx") = exp(z dot v_y) \/ sum_(y') exp(z dot v_(y'))$, $L = -ln P(y^*|"ctx")$. *(1)* 拆 log: $L = -z dot v_(y^*) + ln sum_(y') exp(z dot v_(y'))$. *(2)* 求导 ($(ln u)' = u'\/u$, $(e^(z dot v))' = e^(z dot v) v$): 第 1 项 $-v_(y^*)$; 第 2 项 $[sum_(y') exp(z dot v_(y')) v_(y')] \/ [sum_(y') exp(z dot v_(y'))] = sum_(y') P(y') v_(y') = EE_(y'~P) [v_(y')]$. *(3)* Result:
+$ (partial L) / (partial z) = EE_(y' ~ P) [v_(y')] - v_(y^*) $
+GD ($z <- z - eta partial L\/partial z$) pulls $z$ toward true $v_(y^*)$ and pushes away from expected $v_(y')$ $arrow$ tokens in similar contexts get close embeddings.

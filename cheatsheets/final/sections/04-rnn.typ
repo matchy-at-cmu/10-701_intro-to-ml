@@ -1,64 +1,18 @@
-= Recurrent Neural Network
+= Recurrent Neural Network (RNN)
 #let Whh = $W_(h h)$
 #let Whx = $W_(h x)$
 #let Why = $W_(h y)$
 #let hp = $circle.small$
-
-- *idea*: hidden state at each step becomes another input to the next step
-- *Elman network*
-$
-z_t = #Whx x_t + #Whh h_(t-1) quad, h_t = f(z_t),\
-o_t = #Why h_t, quad hat(y)_t = op("softmax")(o_t)
-$
-
-$x_t in RR^(d_x)$, $h_t in RR^(d_h)$, $o_t in RR^(d_y)$ \
-$=>$ shape = (out, in): #Whx $d_h times d_x$, #Whh $d_h times d_h$, #Why $d_y times d_h$.
-
-// == Task types
-// - *Many-to-one* (sentiment): after the sentence feed a special token `***`; read output and loss only there.
-// - *Many-to-many, matched* / transduction (POS, OCR): read every step.
-// - *Generation* (translation, LM): read prompt, `***`, then each step sample a token and feed it back as next input; stop at `***`.
-
-// == Block (HW4 notation)
-// - Same weights every step $=>$ \#params independent of $T$. Unrolled = deep net, depth $= T$.
-// - No fixed context window (any length), but the whole past is squeezed into fixed-size $h_t$ $=>$ distant info lost. Transformer: window = max $L$, cost $O(L^2)$, params also independent of $L$.
-
-// == PyTorch (HW4 `rnn.py`)
-// ```python
-// embedded = self.embedding(text)            # (B, L, d_in)
-// hidden = torch.zeros(text.shape[0], d_h)   # (B, d_h)
-// for step in embedded.unbind(dim=1):        # L tensors (B, d_in)
-//     hidden = torch.tanh(self.layer_norm(
-//         self.input_to_hidden(step)
-//         + self.hidden_to_hidden(hidden)))  # (B, d_h)
-//     outputs.append(self.hidden_to_output(hidden))  # (B, C)
-// out = torch.stack(outputs, dim=1)          # (B, L, C)
-// pred = out[:, -1, :].argmax(dim=1)         # (B,) read last step
-// ```
-// `unbind(dim=k)` removes dim $k$ into a list; `stack(list, dim=k)` inserts a new dim $k$; `cat` lengthens an existing dim; `Linear(a, b)` replaces last dim $a -> b$.
-
-// Train loop: `zero_grad()` → `pred = model(x)` → `loss = criterion(pred, y)` → `loss.backward()` → `optimizer.step()`. Optimizer: `optim.Adam(model.parameters(), lr=...)`.
-
+*Elman RNN*: $z_t = #Whx x_t + #Whh h_(t-1) (+ b)$, $h_t = f(z_t)$, $o_t = #Why h_t$, $hat(y)_t = op("softmax")(o_t)$, $J = sum_t J_t (o_t)$. Shape (out, in): $x_t in RR^(d_x), h_t in RR^(d_h), o_t in RR^(d_y) => #Whx: d_h times d_x, #Whh: d_h times d_h, #Why: d_y times d_h$ (params $= d_h d_x + d_h^2 + d_y d_h$ + biases $d_h + d_y$).\
+*Task types*: *many:1* (sentiment: append `***` at end, read final $h$); *transduction* (many:many, POS tagging: output each step, can be bidirectional); *generation* (read prompt, sample next token & feed back, $P("seq") = product_t P(w_t|w_(<t))$). *vs Transformer*: RNN has no fixed context limit & $O(1)$/step inference, but fixed-size $h$ forgets long history & training is sequential; Transformer parallels training & keeps long history, but $O(T^2)$ with fixed context window.
 == BPTT
-$G_v = (partial J)/(partial v)$, same shape as $v$. Forward multiply by $W$, backward by $W^top$.
-$ G_(h_t) = #Why^top G_(o_t) + #Whh^top G_(z_(t+1)) quad (G_(z_(T+1)) = 0) $
-$ G_(z_t) = G_(h_t) #hp f'(z_t) $
-$f = tanh$: $f' = 1 - h_t #hp h_t$. $f = sigma$: $f' = h_t #hp (1 - h_t)$. Linear: $G_(z_t) = G_(h_t)$. Elementwise $f$ only ($#hp$); softmax, LayerNorm, gating are not elementwise.
-$ (partial J)/(partial #Why) = sum_t G_(o_t) h_t^top, quad (partial J)/(partial #Whh) = sum_t G_(z_t) h_(t-1)^top, quad (partial J)/(partial #Whx) = sum_t G_(z_t) x_t^top $
-// Same param used every step $=>$ sum over $t$. $G$ on the left, transposed input on the right; outer product $(d_"out", 1)(1, d_"in")$ = shape of $W$. Softmax + CE: $G_(o_t) = hat(y)_t - y_t$.
-
-*Loss only at last step* ($T = 3$): $G_(o_1) = G_(o_2) = 0$.
-$ G_(h_1) = #Whh^top ((#Whh^top ((#Why^top G_(o_3)) #hp f'(z_3))) #hp f'(z_2)) $
-Linear: $(partial J)/(partial h_t) = (#Whh^top)^(T - t) #Why^top G_(o_T)$. Note $(#Whh^top)^2 = (#Whh^2)^top eq.not #Whh^2$.
-$ (partial J)/(partial #Whh) = G_(z_3) h_2^top + G_(z_2) h_1^top + G_(z_1) h_0^top $
-(drop last term if $h_0 = 0$). Each step back multiplies another $#Whh^top$ and $f'$ $=>$ vanishing / exploding gradients.
-
-== Gating (long-term memory)
-$ z_(t+1) = g_t #hp z_t + (1 - g_t) #hp hat(z)_t, quad g_t = sigma(dots) in (0, 1) $
-$g approx 1$: keep old value, gradient passes back unchanged; $g approx 0$: write candidate $hat(z)_t$. Differentiable, trained. MGU, GRU, LSTM. Residual = fixed ungated shortcut (fixes depth in transformers); gating = learned (fixes time in RNNs).
-
-// == RNN language model
-// *Train*: next-token prediction, cross-entropy summed over steps, any unlabeled text.
-// *Predict*: read prompt; each step softmax over vocab (a 50k-sided weighted die), sample, copy the sample back as next input (condition on it); stop at `***`.
-// $ P(w_1 w_2 w_3 | "p") = P(w_1 | "p") P(w_2 | "p", w_1) P(w_3 | "p", w_1, w_2) $
-// *Temperature*: $P(k) = exp(s_k \/ T) \/ sum_j exp(s_j \/ T)$. $T -> 0$: greedy (falls into loops); $T$ large: near uniform.
+$G_v = partial J \/ partial v$ (与 $v$ 同形); 前向乘 $W$, 反向乘 $W^top$. $h_t$ 经两条路径影响 $J$ ($h_t -> o_t -> J_t$ 与 $h_t -> z_(t+1) ->$ 后续 loss), 从 $t=T$ 往回算 ($G_(z_(T+1))=0$):
+$ G_(h_t) = #Why^top G_(o_t) + #Whh^top G_(z_(t+1)), quad G_(z_t) = G_(h_t) #hp f'(z_t) $
+($f=tanh: f'=1-h_t #hp h_t$; $f=sigma: f'=h_t #hp (1-h_t)$; linear: $G_(z_t)=G_(h_t)$; 仅 elementwise $f$ 用 $#hp$). Shared params $arrow$ sum over $t$:
+$ (partial J) / (partial #Why) = sum_t G_(o_t) h_t^top, space (partial J) / (partial #Whh) = sum_t G_(z_t) h_(t-1)^top, space (partial J) / (partial #Whx) = sum_t G_(z_t) x_t^top $
+*仅末步有 loss* ($T=3, G_(o_1)=G_(o_2)=0$): $G_(h_1) = #Whh^top ((#Whh^top ((#Why^top G_(o_3)) #hp f'(z_3))) #hp f'(z_2))$; linear 时 $partial J \/ partial h_t = (#Whh^top)^(T-t) #Why^top G_(o_T)$ (注意 $(#Whh^top)^2 = (#Whh^2)^top != #Whh^2$); $partial J \/ partial #Whh = G_(z_3) h_2^top + G_(z_2) h_1^top + G_(z_1) h_0^top$ ($h_0=0$ 省末项).
+== RNN Proofs
+*Vanishing / Exploding Gradient*: *1D scalar* ($h_t = tanh(w h_(t-1) + u x_t)$): *(1)* 单步 chain rule: $partial h_t \/ partial h_(t-1) = (1 - h_t^2) w$ ($tanh'(z) = 1 - tanh^2(z) = 1 - h_t^2$). *(2)* 连乘 $T-1$ 步: $partial h_T \/ partial h_1 = product_(t=2)^T (1 - h_t^2) w$. *(3)* 因 $0 <= 1 - h_t^2 <= 1$, $|partial h_T \/ partial h_1| <= |w|^(T-1) arrow |w|<1$ 指数衰减 (*vanishing*). *(4)* *Sigmoid*: $sigma'(z)=h(1-h)<=1\/4 arrow |partial h_T \/ partial h_1| <= (|w|\/4)^(T-1)$ (更易 vanish; saturate $f' approx 0$ 也 vanish). *(5)* $|w|>1$ 不 saturate $arrow$ *exploding*.\
+*Matrix 版* ($h_j = f(#Whh h_(j-1) + #Whx x_j)$): *(1)* $partial h_j \/ partial h_(j-1) = "diag"(f'(z_j)) #Whh$, 连乘 $partial h_t \/ partial h_k = product_(j=k+1)^t "diag"(f'(z_j)) #Whh$. *(2)* $norm(M)$ = matrix 最大拉伸倍数 (operator norm: $norm(A B) <= norm(A) norm(B)$, diag norm = max $|"diag"|$). *(3)* tanh: $norm("diag"(f')) <= 1 arrow norm(partial h_t \/ partial h_k) <= norm(#Whh)^(t-k)$; sigmoid: $<= (norm(#Whh)\/4)^(t-k)$ ($norm(#Whh)<1$ vanish; $>1$ 不 saturate explode).\
+*Memory Gating & Gradient Clipping*: *Scalar*: $h_t = g h_(t-1) + (1-g) tanh(w h_(t-1) + u x_t)$ ($g in (0,1)$) $arrow partial h_t \/ partial h_(t-1) = g + (1-g)(1 - tilde(h)_t^2) w$; $g -> 1$ 时因子 $-> 1$ 不衰减 (代价: memory 更新慢). *Vector*: $z_(t+1) = g_t #hp z_t + (1-g_t) #hp hat(z)_t$, $g_t = sigma(dots) in (0,1)$, 直接路径 $partial z_(t+1)\/partial z_t approx "diag"(g_t) arrow product "diag"(g_j) approx I$ ($g_j approx 1$), 避开连乘 $#Whh, f'$ (= controllable residual; vs Transformer residual: gate 需学成 $approx 1$; MGU/GRU/LSTM). *Gradient clipping*: $g <- g dot min(1, tau \/ norm(g))$ (keeps dir, caps norm; *fixes exploding only*).\
+*Temperature Sampling*: $p_k prop exp(s_k \/ T)$ ($T>0$). 比值 $p_i \/ p_j = exp((s_i - s_j)\/T)$, 设 $s_i > s_j$: *(1)* $T -> 0^+ arrow p_i\/p_j -> infinity$ (*greedy / argmax*); *(2)* $T -> infinity arrow p_i\/p_j -> 1$ (*uniform*); $T=1$ 原分布.

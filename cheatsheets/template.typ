@@ -13,8 +13,8 @@
   // The content.
   body
 ) = {
-  let line_skip = 0.35em
-  let font_size = 6pt
+  let line_skip = 0.22em
+  let font_size = 5.22pt
   let level1_color = "#c3a2d9";
   let level2_color = "#d2b7e2";
   let level3_color = "#dfc9eb";
@@ -22,30 +22,27 @@
   let level5_color = "#f2e9f8";
 
   set block(spacing: line_skip)
-  set par(leading: line_skip, justify: true)
+  set par(leading: line_skip, spacing: line_skip, justify: false)
+  set list(spacing: line_skip, tight: true, indent: 0.25em, body-indent: 0.25em)
+  set enum(spacing: line_skip, tight: true, indent: 0.25em, body-indent: 0.25em)
+  show math.equation.where(block: true): set block(above: 0.19em, below: 0.19em)
 
-  // Configure the page.
+  // Configure the page (no header for max content space).
   set page(
     paper: paper-size,
     flipped: true,
-    margin: ("top": 5mm, "rest": 1mm),
-    header-ascent: 1mm,
-    header: align(center, text(
-      1.1em,
-      weight: "bold",
-      [#title / #authors / #context counter(page).display()],
-    )),
+    margin: 3.0mm,
   )
 
 set text(
   size: font_size,
-  font: ("Libertinus Serif", "Sarasa UI SC"), // 先匹配英文字体，找不到字形时回退到中文字体
+  font: ("Libertinus Serif", "Sarasa UI SC"),
   lang: "zh",
-  region: "cn", // 简体中文用 "cn"，繁体可用 "tw" 或 "hk"
+  region: "cn",
 )
 
 set table(
-  inset: (x: 1pt, y:1pt),
+  inset: (x: 1pt, y: 0.8pt),
   stroke: 0.4pt + gray
 )
 
@@ -55,8 +52,8 @@ set table(
 
   show heading: set text(black, size: font_size)
   show heading: set block(
-    radius: 0.65mm,
-    inset: 0.65mm,
+    radius: 0.5mm,
+    inset: 0.45mm,
     width: 100%,
     above: line_skip,
     below: line_skip,
@@ -68,5 +65,5 @@ set table(
   show heading.where(level: 5): set block(fill: rgb(level5_color))
   set heading(numbering: "1.1")
 
-  columns(4, gutter: 2mm, body)
+  columns(4, gutter: 0.55mm, body)
 }
