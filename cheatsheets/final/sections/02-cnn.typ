@@ -36,9 +36,12 @@
 = Convolution Neural Network (CNN)
 
 *Properties of convolution layers*: (1): translation (平移) *equivariance*: $f("shift"(x)) = "shift"(f(x))$ (*invariance* via *pooling*); (2) parsimonious (few parameters); (3) faster (sparse, fft)
-*Output shape formula*
+
+== Output shape formula
+
 $ N_"out" = floor((N+ 2P - D(K-1) - 1)/ S) + 1 $
 - $P$ (padding); _valid_(no padding), zero, cyclic (repeat whole segment), reflect (flipped), hold (repeat closest to boundary); $S$ (stride); $D$(dilution): "sample" every $D$ elem (⏫receptive field w/o ⏫ param); $K$: conv. kernel size
+- $k_("eff")$: effective coverage = $d(k-1) + 1$
 - *\# Params*: *Conv2d*: $(K_h K_w C_"in" + 1) C_"out"$ ($C$: channel); *1x1 Conv*: $(C_"in" + 1) C_"out"$; *FC*: $(D_"in" + 1) D_"out"$; *Pool/ReLU*: $0$. _(drop $+1$ if no bias)_
 - *Shape control*: *Pooling* (max/avg, local invariance); *vec/unvec* (flatten/reshape); *1x1 Conv* (change $C$, mix channels w/o changing $H, W$); *multi-head* (parallel branches).
 - *Filters*: linear conv $arrow.r$ blur (low-pass), sharpen, edge (high-pass), band-pass; + *nonlinearity* (ReLU) $arrow.r$ corners, shapes.

@@ -62,11 +62,11 @@ $h(X, A) perp A | Y$: *equal FPR & FNR* (TPR) across groups (*Equalized Odds*).
 === Sufficiency
 $Y perp A | h(X, A)$: *equal PPV & NPV* across groups
 - equiv to *Calibration* : $P(Y = 1 | "score"_w(X, A) = tau)$ i.e. score = true prob. If a classifier is calibrated _within each group_ then it's sufficient.
-- *How to calibrate*(_post-training_): Fit a *monotone function* $bb(R) -> [0, 1]$ (e.g., binning / Platt scaling) *within each group* $A=a$. *Caveats*: (1) calibrating on biased data = *mimicking bias*; (2) calibration (sufficiency) #sym.arrow.l.r seperation
+- *How to calibrate*(_post-training_): Fit a *monotone function* $bb(R) -> [0, 1]$ (e.g., binning / Platt scaling) *within each group* $A=a$. *Caveats*: (1) calibrating on biased data = *mimicking bias*; (2) calibration (sufficiency) incompt w/ seperation
 
 == Incompatibility b/w Independence, seperation and Sufficiency
 #let PPV = $P P V$
 #let TPR = $T P R$
 #let FPR = $F P R$
 $ PPV = (TPR dot p) / (TPR dot p + FPR dot (1- p)) $
-p is base true label rate. if ensures separation, TPR = FPR between all groups, then if base rate $p$ is different, PPV will be different, thus not satisfying sufficiency
+p is base true label rate. if ensures separation, TPR and FPR each equal across groups, then if base rate $p$ is different, PPV will be different, thus not satisfying sufficiency

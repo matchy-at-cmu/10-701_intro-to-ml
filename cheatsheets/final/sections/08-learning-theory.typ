@@ -1,3 +1,18 @@
+= Generalization and Model Selection
+== Overfitting
+$hat(P)(h)$ train acc, $P(h)$ true acc; $hat(h) = arg max_(h in cal(H)) hat(P)(h)$, $h^* = arg max_(h in cal(H)) P(h)$.
+1. *Optimism*: $hat(P)(hat(h)) > P(hat(h))$; train acc $-$ test acc (= test err $-$ train err).
+2. *Excess risk* (suboptimal pick): $P(h^*) - P(hat(h)) >= 0$; noise lets slightly-worse $h$ win on train.
+(2) is what matters; (1) harmless if it doesn't change the ranking.
+*Proof*: $bb(E)[hat(P)(h)] = P(h)$ *only for fixed* $h$ ($hat(h)$ depends on data!).
+$bb(E)[hat(P)(hat(h))] = bb(E)[max_h hat(P)(h)] >= max_h bb(E)[hat(P)(h)] = P(h^*) >= bb(E)[P(hat(h))]$.\
+Strict iff w.p. $> 0$ some $h != h^*$ beats $h^*$ on sample (models always agree $=>$ gap 0).\
+Same for *val*: pick best of many ckpts/hparams $=>$ val acc optimistic $=>$ report on untouched test.
+=== Method to reduce overfitting for Deep Nets
+- *Early stopping*
+- *Weight decay* = ridge: $w <- (1 - eta lambda) w - eta nabla L$.
+- *Width*: prefer wider, can have *less* excess risk even if narrow can express boundary (even though narrow = fewer param)
+
 = Learning Theory
 *Setup.* i.i.d. $(x,y) ~ p$, train set size $N$. True risk $R(h) = P(h(x) != y)$, empirical $hat(R)(h)$. Errors: train / validation / test / true. *PAC:* w.p. $>= 1 - delta$ (over draw of train set: "probably"), $R(h) <= epsilon$ or $|R - hat(R)| <= epsilon$ ("approximately correct"). $epsilon$ = error gap (not a prob.), $delta$ = failure prob. of the guarantee. *Realizable:* some $h^* in cal(H)$ has $R(h^*)=0$; *agnostic:* no such assumption.
 #table(

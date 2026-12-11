@@ -1,3 +1,5 @@
+
+
 = Overfitting happens when we estimate a complex model's performance
 using noisy, limited-size training data#underline[ \ ]2 main effects:
 (denote “selected model” as $h$.
@@ -13,7 +15,7 @@ $hat(upright(P)) (upright(h)) lt.double hat(upright(P)) (upright(h)^(*))$by
 chance but in fact
 $upright(P) (upright(h)^(*)) upright(lt.double P) (upright(h))$) We
 cannot measure these 2 measurements, so use:
-$hat(upright(P)) (upright(h)) lt.double upright(P)_(upright("test")) (upright(h)) upright()$
+$hat(upright(P)) (upright(h)) lt.double upright(P)_(upright("test")) (upright(h)) upright(a)$
 \ Overfitting calculation:$upright(P -) hat(upright(P))$\(e.g. test err
 -- train err)
 
@@ -140,7 +142,8 @@ Observed cost = (amortized) cost for transmitting $h$ + observed train
 error
 
 Idea: with high prob, coding cost per example on training set
-satisfies#box(image("media/image1.png", height: 0.24776465441819773in, width: 2.1313134295713034in))
+satisfies
+// #box(image("media/image1.png", height: 0.24776465441819773in, width: 2.1313134295713034in))
 
 = Inductive Bias
 <inductive-bias>
@@ -301,7 +304,7 @@ For kNN, if we don't have LOOCV, while calculating train error for point
 x, we include the label of itself in nearest neighbor also!! (e.g. if
 1NN train error = 0)
 
-#box(image("media/image2.png", height: 1.3863637357830272in, width: 1.6164446631671041in))
+// #box(image("media/image2.png", height: 1.3863637357830272in, width: 1.6164446631671041in))
 
 A
 
@@ -598,7 +601,7 @@ Regularizer can limit variance in weight
 Geometric understanding: ridge term is a “circle” (sphere in high D)
 around origin, small $lambda$= small 圆/球半径，囊括的w choice少
 
-#box(image("media/image3.png", height: 0.8611111111111112in, width: 1.7498272090988627in))
+// #box(image("media/image3.png", height: 0.8611111111111112in, width: 1.7498272090988627in))
 
 === Lasso regularization
 <lasso-regularization>
@@ -610,7 +613,7 @@ Model selection of dual optimization:
 Limit w within regularization region, but should be as close to minimum
 in Loss as possible (here it's w2 = 0)
 
-== #box(image("media/image4.png", height: 0.8957534995625547in, width: 1.493274278215223in))
+// == #box(image("media/image4.png", height: 0.8957534995625547in, width: 1.493274278215223in))
 \ Preprocessing transform data before training into “processable” forms
 \+ preserve data feature / remove data biases
 <preprocessing-transform-data-before-training-into-processable-forms-preserve-data-feature-remove-data-biases>
@@ -673,7 +676,8 @@ scale to \[0, 1\]
 Why gradient descent: O(Nk) per iter v.s. O(Nk^2) total for exact
 methods
 
-#box(image("media/image5.png", height: 0.69375in, width: 1.694005905511811in))#box(image("media/image6.png", height: 0.8291666666666667in, width: 2.6088331146106736in))
+// #box(image("media/image5.png", height: 0.69375in, width: 1.694005905511811in))
+// #box(image("media/image6.png", height: 0.8291666666666667in, width: 2.6088331146106736in))
 
 == Convexity
 <convexity>
@@ -738,7 +742,7 @@ of gradient over B samples reduce some noises, can be parallelized
 
 === Adam
 <adam>
-#box(image("media/image7.png", height: 0.835764435695538in, width: 2.5034722222222223in))
+// #box(image("media/image7.png", height: 0.835764435695538in, width: 2.5034722222222223in))
 
 = Linear Classifiers
 <linear-classifiers>
