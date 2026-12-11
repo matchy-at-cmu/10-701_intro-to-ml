@@ -598,3 +598,7 @@ $RECYCLE.BIN/
 
 # MacOS
 .DS_Store
+
+# Cheatsheet drafts and references
+cheatsheets/final-6pt/
+cheatsheets/resources/
